@@ -1,0 +1,14 @@
+# Route sensitive changes to the repository owner for review.
+# Enforcement requires a branch/ruleset policy requiring code-owner approval.
+/.github/ @ericguitard
+/AGENTS.md @ericguitard
+/SECURITY.md @ericguitard
+/package.json @ericguitard
+/package-lock.json @ericguitard
+/pnpm-lock.yaml @ericguitard
+/pnpm-workspace.yaml @ericguitard
+/wrangler.jsonc @ericguitard
+/worker/ @ericguitard
+/functions/ @ericguitard
+/collector/ @ericguitard
+/scripts/ @ericguitard
