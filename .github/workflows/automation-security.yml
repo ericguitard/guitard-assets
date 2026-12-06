@@ -1,0 +1,21 @@
+name: Validate automation security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  policy-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test malicious and legitimate update scenarios
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py' -v
