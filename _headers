@@ -12,6 +12,7 @@
   Cross-Origin-Resource-Policy: cross-origin
   Content-Security-Policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; connect-src 'none'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), web-share=(), xr-spatial-tracking=()
 
 # Unknown asset addresses use the custom image-focused error document.
 /404.html
@@ -58,3 +59,8 @@
 /site.webmanifest
   Content-Type: application/manifest+json; charset=utf-8
   Cache-Control: max-age=600
+
+# Preserve the documented lifetime of the nested Club favicon.
+/club/favicon.ico
+  Content-Type: image/vnd.microsoft.icon
+  Cache-Control: max-age=14400
