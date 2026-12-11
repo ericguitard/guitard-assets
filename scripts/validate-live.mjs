@@ -352,9 +352,13 @@ async function validateOnce() {
       if (!Number.isFinite(Date.parse(marker.deployedAt))) {
         failures.push(`${markerPath}: deployedAt is not a valid timestamp`);
       }
-      if (marker.source !== "github-pages-actions") {
+      const expectedSource =
+        process.env.HOSTING_PROVIDER === "cloudflare-pages"
+          ? "cloudflare-pages"
+          : "github-pages-actions";
+      if (marker.source !== expectedSource) {
         failures.push(
-          `${markerPath}: expected source github-pages-actions, found ${JSON.stringify(marker.source)}`,
+          `${markerPath}: expected source ${expectedSource}, found ${JSON.stringify(marker.source)}`,
         );
       }
     } catch (error) {
