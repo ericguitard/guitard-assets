@@ -28,12 +28,16 @@ jobs:
         with:
           node-version: 24
 
-      - name: Check GitHub Pages origin certificate renewal
+      - name: Check active hosting certificate renewal
+        env:
+          HOSTING_PROVIDER: ${{ vars.HOSTING_PROVIDER }}
+          CLOUDFLARE_PAGES_ORIGIN: ${{ vars.CLOUDFLARE_PAGES_ORIGIN }}
         run: node scripts/validate-origin-tls.mjs
 
       - name: Validate production asset origin
         if: ${{ !cancelled() }}
         env:
+          HOSTING_PROVIDER: ${{ vars.HOSTING_PROVIDER }}
           EXPECTED_DEPLOYMENT_SHA: ${{ github.sha }}
           LIVE_VALIDATE_ATTEMPTS: 3
           LIVE_VALIDATE_DELAY_MS: 10000

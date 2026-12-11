@@ -7,11 +7,27 @@ import { pathToFileURL } from "node:url";
 // can be healthy while Cloudflare rejects an expired origin certificate.
 export async function validateOriginTls(
   hostname,
-  { resolveAddresses = resolve4, connectTls = connect, now = Date.now() } = {},
+  {
+    resolveAddresses = resolve4,
+    connectTls = connect,
+    now = Date.now(),
+    provider = "github-pages",
+    pagesOrigin,
+  } = {},
 ) {
-  const addresses = await resolveAddresses("ericguitard.github.io");
+  if (!["github-pages", "cloudflare-pages"].includes(provider))
+    throw new Error("Unsupported hosting provider");
+  if (
+    provider === "cloudflare-pages" &&
+    !/^[a-z0-9-]+\.pages\.dev$/u.test(pagesOrigin ?? "")
+  )
+    throw new Error("Invalid Cloudflare Pages origin");
+  const origin =
+    provider === "cloudflare-pages" ? pagesOrigin : "ericguitard.github.io";
+  const minimumDays = provider === "cloudflare-pages" ? 7 : 30;
+  const addresses = await resolveAddresses(origin);
   if (!addresses.length)
-    throw new Error("GitHub Pages returned no IPv4 addresses");
+    throw new Error("Hosting origin returned no IPv4 addresses");
   return Promise.all(
     addresses.map(
       (address) =>
@@ -27,7 +43,8 @@ export async function validateOriginTls(
           socket = connectTls({
             host: address,
             port: 443,
-            servername: hostname,
+            servername:
+              provider === "cloudflare-pages" ? pagesOrigin : hostname,
             rejectUnauthorized: true,
           });
           socket.once("secureConnect", () => {
@@ -38,8 +55,8 @@ export async function validateOriginTls(
             const expires = Date.parse(socket.getPeerCertificate().valid_to);
             const days = (expires - now) / 86_400_000;
             finish(
-              !Number.isFinite(days) || days < 30
-                ? `origin certificate has ${Number.isFinite(days) ? days.toFixed(1) : "unknown"} days remaining; renew before the 30-day threshold`
+              !Number.isFinite(days) || days < minimumDays
+                ? `origin certificate has ${Number.isFinite(days) ? days.toFixed(1) : "unknown"} days remaining; renew before the ${minimumDays}-day threshold`
                 : undefined,
             );
           });
@@ -64,16 +81,21 @@ if (
     const hostname = (
       await readFile(new URL("../CNAME", import.meta.url), "utf8")
     ).trim();
-    const results = await validateOriginTls(hostname);
+    const provider = process.env.HOSTING_PROVIDER || "github-pages";
+    const pagesOrigin = process.env.CLOUDFLARE_PAGES_ORIGIN;
+    const results = await validateOriginTls(hostname, {
+      provider,
+      pagesOrigin,
+    });
     for (const { address, failure } of results) {
       if (failure) {
         console.error(
-          `${hostname} via GitHub Pages ${address}: ${failure}. See DEPLOYMENT.md: Origin certificate recovery.`,
+          `${hostname} via ${provider} ${address}: ${failure}. See DEPLOYMENT.md: Origin certificate recovery.`,
         );
         process.exitCode = 1;
       } else {
         console.log(
-          `${hostname} via GitHub Pages ${address}: trusted certificate with at least 30 days remaining.`,
+          `${hostname} via ${provider} ${address}: trusted certificate above the provider renewal alert threshold.`,
         );
       }
     }

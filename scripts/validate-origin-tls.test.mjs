@@ -90,3 +90,50 @@ test("DNS failures and empty origin pools cannot pass", async () => {
     /DNS unavailable/u,
   );
 });
+
+test("Cloudflare origin validates its own hostname and renewal window", async () => {
+  const results = await validateOriginTls("assets.guitard.ca", {
+    provider: "cloudflare-pages",
+    pagesOrigin: "guitard-assets.pages.dev",
+    now,
+    resolveAddresses: async (host) => {
+      assert.equal(host, "guitard-assets.pages.dev");
+      return ["edge"];
+    },
+    connectTls(options) {
+      assert.equal(options.servername, "guitard-assets.pages.dev");
+      assert.equal(options.rejectUnauthorized, true);
+      const socket = new EventEmitter();
+      socket.authorized = true;
+      socket.destroy = () => {};
+      socket.setTimeout = () => {};
+      socket.getPeerCertificate = () => ({
+        valid_to: new Date(now + 15 * 86400000).toUTCString(),
+      });
+      queueMicrotask(() => socket.emit("secureConnect"));
+      return socket;
+    },
+  });
+  assert.equal(results[0].failure, undefined);
+});
+
+test("Cloudflare configuration cannot direct TLS probes to arbitrary hosts", async () => {
+  for (const pagesOrigin of [
+    undefined,
+    "evil.example",
+    "https://x.pages.dev",
+    "x.pages.dev/other",
+  ]) {
+    await assert.rejects(
+      validateOriginTls("assets.guitard.ca", {
+        provider: "cloudflare-pages",
+        pagesOrigin,
+      }),
+      /Invalid Cloudflare/u,
+    );
+  }
+  await assert.rejects(
+    validateOriginTls("assets.guitard.ca", { provider: "unknown" }),
+    /Unsupported/u,
+  );
+});

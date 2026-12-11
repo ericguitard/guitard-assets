@@ -80,6 +80,14 @@ async function stagePages() {
     await copyFile(source, destination);
   }
 
+  // Pages consumes this configuration; it is never an additional public file.
+  if (process.env.CF_PAGES === "1") {
+    await copyFile(
+      await resolveSafeRegularFile(root, "_headers"),
+      path.join(stageDirectory, "_headers"),
+    );
+  }
+
   const deploymentCommit =
     process.env.DEPLOYMENT_SHA ?? process.env.GITHUB_SHA ?? "local";
   if (
@@ -108,7 +116,10 @@ async function stagePages() {
         version: 1,
         commit: deploymentCommit,
         deployedAt: new Date().toISOString(),
-        source: "github-pages-actions",
+        source:
+          process.env.CF_PAGES === "1"
+            ? "cloudflare-pages"
+            : "github-pages-actions",
       },
       null,
       2,
