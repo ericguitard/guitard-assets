@@ -337,3 +337,15 @@ If the custom deployment fails after merge:
 2. Run **Deploy production** manually on the reverted `main` branch.
 3. If necessary, temporarily switch **Settings → Pages → Source** back to deployment from `main` while investigating.
 4. Purge the affected Cloudflare URLs after the rollback deploys.
+
+## Verify automatic Git deployments
+
+After a main-branch merge, confirm the Cloudflare Pages deployment was triggered
+by `github:push` and publishes the matching main revision. A successful manually
+started build proves artifact deployment, but does not verify the Git event
+connection. The installed Cloudflare Workers and Pages app must include this
+repository and production deployments must be enabled. Keep branch protections
+and required validation in place when testing that connection.
+
+Managed custom-domain certificate renewal is independent of Git push events;
+Cloudflare renews the serving certificates even when no content is deployed.
