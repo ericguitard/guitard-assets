@@ -1,10 +1,10 @@
-> Production hosting migration: Cloudflare Pages is the approved target.
+> Production hosting: Cloudflare Pages is active.
 > The Pages project uses the same repository name, production branch `main`,
 > Node 24, pinned pnpm, and `pnpm run check && DEPLOYMENT_SHA=$CF_PAGES_COMMIT_SHA pnpm run stage:pages`.
 > Only `.pages` is published; previews are disabled. Cloudflare manages custom-domain
 > certificate issuance and renewal. Existing hostname security/redirect rules remain active.
-> Set repository variables `HOSTING_PROVIDER=cloudflare-pages` and
-> `CLOUDFLARE_PAGES_ORIGIN=guitard-assets.pages.dev` only after successful cutover.
+> Active repository variables are `HOSTING_PROVIDER=cloudflare-pages` and
+> `CLOUDFLARE_PAGES_ORIGIN=guitard-assets.pages.dev` following successful cutover.
 > The daily monitor then checks the managed origin, failing below seven days remaining
 > (Cloudflare begins normal renewal around thirty days). Public TLS and behavior remain
 > covered by the live validator. Do not disable strict TLS or certificate verification.
@@ -12,6 +12,9 @@
 > Rollback: restore the proxied CNAME to `ericguitard.github.io`, unset the two provider
 > variables, run the retained GitHub Pages deployment, and validate production.
 > The GitHub origin must still have a valid certificate before routing back to it.
+> Both custom domains have active managed certificates; live validators passed after cutover.
+> GitHub Pages remains an inactive rollback origin. Its certificate may expire while
+> unused: verify or recover that certificate before attempting any later rollback.
 > The historical GitHub Pages setup and certificate recovery instructions follow.
 
 # Validation, Deployment, and Repository Configuration
