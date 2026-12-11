@@ -109,7 +109,7 @@ fails when fewer than 30 days remain. It does not fetch site content or replace
 the public service checks; both steps run even when the origin check fails.
 Check Actions failure notifications and address this warning before expiration.
 
-To recover an expired certificate:
+To recover a failed renewal or an expired certificate:
 
 1. Inspect **Settings → Pages** in this repository for the custom domain, DNS
    check result and certificate provisioning status. Inspect Cloudflare DNS and
@@ -145,6 +145,27 @@ verified on all four origins and expires 2027-01-09 at 17:58:38 UTC. Cloudflare
 proxying and Pages HTTPS enforcement were restored. Production validation run
 38156506228, attempt 2, passed. This proves recovery, not future automatic renewal
 through the proxy; the advance-expiry monitor remains necessary.
+
+### Renewal recovery on 2026-12-10
+
+An MTA-STS advance-expiry warning prompted a check of both Pages sites while
+their existing certificates were still valid. GitHub Pages reported `bad_authz`
+for this hostname.
+During an explicitly approved maintenance window, the existing CNAME was changed
+temporarily to DNS-only, and the same verified custom domain was removed and
+re-added in Pages. GitHub then confirmed valid DNS, HTTPS eligibility, and no CAA
+error, and issued a replacement certificate.
+
+The renewed certificate was chain-verified on all four GitHub Pages IPv4 origins
+and expires 2027-03-11 at 03:37:31 UTC (March 10 in America/Toronto).
+Pages HTTPS enforcement and Cloudflare proxying were restored; Full (strict) TLS
+remained enabled. The CNAME target, public assets, and security
+rules were preserved. Production and origin-certificate checks must pass
+after restoration, including reruns of any checks affected by maintenance.
+
+This is a verified renewal recovery, not proof that future automatic renewal
+works through the proxy. Retain the 30-day advance-expiry monitor and arrange a
+maintenance window if another renewal warning occurs.
 
 ### Redirect Rules
 
@@ -240,7 +261,14 @@ Under **Settings → Code security and analysis**:
 3. Enable secret scanning and push protection when available.
 4. Optionally enable CodeQL default setup for JavaScript.
 
-Dependabot checks npm dependencies each weekday and pinned GitHub Actions weekly. Minor and patch version updates are grouped by ecosystem, and security updates are grouped separately so transitive fixes can move with their direct tools. The `Merge validated Dependabot updates` workflow merges those groups only after the unprivileged pull-request validation succeeds, then explicitly starts the production deployment. Major version updates remain available for manual review. Never add a checkout or execute pull-request code in this privileged follow-up workflow.
+Dependabot checks npm dependencies each weekday and pinned GitHub Actions weekly.
+Automatic merging is limited to verified Dependabot npm dependency-only updates
+after unprivileged validation succeeds. The policy rejects workflow, application,
+agent-policy, install-script, configuration, dependency-source, major-version,
+and mixed-author or unverified-commit changes. GitHub Actions updates require
+explicit code review. The privileged follow-up checks out only trusted policy
+code from `github.workflow_sha`, without persisted credentials; never check out
+pull-request code or execute pull-request artifacts in that job.
 
 Under repository **General** settings, use:
 
