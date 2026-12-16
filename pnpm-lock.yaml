@@ -17,8 +17,8 @@ importers:
         specifier: file:vendor/braces
         version: '@guitard-club/braces@file:vendor/braces'
       html-validate:
-        specifier: 11.28.0
-        version: 11.28.0
+        specifier: 11.29.0
+        version: 11.29.0
       prettier:
         specifier: 3.10.2
         version: 3.10.2
@@ -76,8 +76,8 @@ packages:
     resolution: {directory: vendor/braces, type: directory}
     engines: {node: '>=8'}
 
-  '@html-validate/stylish@6.0.0':
-    resolution: {integrity: sha512-d1/lI3qIXhGVJF3+MmKEBn1dRX6U4Z+BDaOdDI3E6SXcO+OQ7hC/3mSo6BIjwQlcuV6NdDOKm6QCrzIQL1EezQ==}
+  '@html-validate/stylish@6.2.0':
+    resolution: {integrity: sha512-KBuDUKbUGGQ2BE5Ld2dYB5vrs7OHga5mm5igrafdK8qySPWV0fhsV8uKfsBb6TYSMtzPrM8/7+EaZ6i15R78bQ==}
     engines: {node: ^22.16.0 || >= 24.0.0}
 
   '@sidvind/better-ajv-errors@7.0.0':
@@ -126,8 +126,8 @@ packages:
     resolution: {integrity: sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==}
     engines: {node: '>=8'}
 
-  html-validate@11.28.0:
-    resolution: {integrity: sha512-EeG7VwWOwy6mvGTnqlgnSeNj+ub8DW1CRJSW/3OCtKhnn6/7P8oYV13t1YObkmEBgwuAErdf9ZTXLFIql13pYA==}
+  html-validate@11.29.0:
+    resolution: {integrity: sha512-5rSDIABzf72W8MmfMdZJy/B4PjVFJHESH7IzrWc42tHbo9P7VibNXHDH7i1cWlAXkepHG8hLIx0Qn4NPcU5eEQ==}
     engines: {node: ^22.22.0 || >= 24.8.0}
     hasBin: true
     peerDependencies:
@@ -168,10 +168,6 @@ packages:
 
   kleur@3.0.3:
     resolution: {integrity: sha512-eTIzlVOSUR+JxdDFepEYcBMtZ9Qqdef+rnzWdRZuMbOywu5tO2w2N7rqjoANZ5k9vywhL6Br1VRjUIgTQx4E8w==}
-    engines: {node: '>=6'}
-
-  kleur@4.1.5:
-    resolution: {integrity: sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ==}
     engines: {node: '>=6'}
 
   mdn-data@2.27.1:
@@ -289,7 +285,7 @@ snapshots:
     dependencies:
       fill-range: 7.1.1
 
-  '@html-validate/stylish@6.0.0': {}
+  '@html-validate/stylish@6.2.0': {}
 
   '@sidvind/better-ajv-errors@7.0.0(ajv@8.20.0)':
     dependencies:
@@ -330,12 +326,11 @@ snapshots:
     dependencies:
       to-regex-range: 5.0.1
 
-  html-validate@11.28.0:
+  html-validate@11.29.0:
     dependencies:
-      '@html-validate/stylish': 6.0.0
+      '@html-validate/stylish': 6.2.0
       '@sidvind/better-ajv-errors': 7.0.0(ajv@8.20.0)
       ajv: 8.20.0
-      kleur: 4.1.5
       prompts: 2.4.2
       semver: 7.8.5
 
@@ -352,8 +347,6 @@ snapshots:
   json-schema-traverse@1.0.0: {}
 
   kleur@3.0.3: {}
-
-  kleur@4.1.5: {}
 
   mdn-data@2.27.1: {}
 
