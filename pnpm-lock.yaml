@@ -17,8 +17,8 @@ importers:
         specifier: file:vendor/braces
         version: '@guitard-club/braces@file:vendor/braces'
       html-validate:
-        specifier: 11.29.0
-        version: 11.29.0
+        specifier: 11.30.0
+        version: 11.30.0
       prettier:
         specifier: 3.10.3
         version: 3.10.3
@@ -126,8 +126,8 @@ packages:
     resolution: {integrity: sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==}
     engines: {node: '>=8'}
 
-  html-validate@11.29.0:
-    resolution: {integrity: sha512-5rSDIABzf72W8MmfMdZJy/B4PjVFJHESH7IzrWc42tHbo9P7VibNXHDH7i1cWlAXkepHG8hLIx0Qn4NPcU5eEQ==}
+  html-validate@11.30.0:
+    resolution: {integrity: sha512-tlzzEV32nrWk5r6jPgVLKi2+1U+PRzxicQi8SDf3JvIh5I5kZ7UgxlV3oCvTLhj7QcMPyp1pBfTfdOkAkbcopQ==}
     engines: {node: ^22.22.0 || >= 24.8.0}
     hasBin: true
     peerDependencies:
@@ -326,7 +326,7 @@ snapshots:
     dependencies:
       to-regex-range: 5.0.1
 
-  html-validate@11.29.0:
+  html-validate@11.30.0:
     dependencies:
       '@html-validate/stylish': 6.2.0
       '@sidvind/better-ajv-errors': 7.0.0(ajv@8.20.0)
